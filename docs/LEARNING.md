@@ -1,6 +1,6 @@
 # Learning notes: AStar
 
-A* written again and again, once per language (C, C++, Go, Julia and Python work; Java is a stub;
+A* written again and again, once per language (C, C++, Go, Julia and Python have full versions; Java is a stub;
 JavaScript and Matlab are empty files). It was a way to learn graph search and, at the same time,
 how each language handles structs, pointers, maps and memory. The implementations are early work
 and several have real bugs, which makes them good study material: after reading this you should
