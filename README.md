@@ -25,6 +25,10 @@ This is an ongoing project, which is quite big for me, myself and I. Feel free t
 - [ ] Objective-C
 - [ ] Assembly
 
+## Learn from this project
+
+Graph search on a grid, the same algorithm in several languages, and the bugs each language makes easy. [docs/LEARNING.md](docs/LEARNING.md) has flashcards, the matching LeetCode-style problems and exercises.
+
 ## Timing Comparisons
 
 UC
@@ -78,6 +82,6 @@ Everyone part of the original team or that assisted throughout the development.
 [issues-shield]: https://img.shields.io/github/issues/guilyx/astar.svg?style=flat-square
 [issues-url]: https://github.com/guilyx/astar/issues
 [license-shield]: https://img.shields.io/github/license/guilyx/astar.svg?style=flat-square
-[license-url]: https://github.com/guilyx/astar/blob/master/LICENSE.md
+[license-url]: https://github.com/guilyx/astar/blob/master/LICENSE
 [linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=flat-square&logo=linkedin&colorB=555
 [linkedin-url]: https://linkedin.com/in/erwinlejeune-lkn
