@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Each implementation is built and run once on a random grid.
+# Runs are capped so a search that never ends fails the job instead of hanging it.
+jobs:
+  c:
+    name: C
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: cmake -S C -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build
+      - run: timeout 60 ./build/c_astar
+
+  cpp:
+    name: C++
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: cmake -S C++ -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build
+      - run: timeout 60 ./build/cpp_astar
+
+  python:
+    name: Python
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install numpy termcolor
+      - run: timeout 60 python Python/astar.py
+
+  go:
+    name: Go
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: Go
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache-dependency-path: Go/go.sum
+      - run: go vet ./...
+      - run: go build -o astar .
+      - run: timeout 60 ./astar
+
+  julia:
+    name: Julia
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1"
+      - run: timeout 120 julia Julia/astar.jl
+
+  # Java is a work in progress (#20): there is no main() yet, so only check that it compiles.
+  java:
+    name: Java (compile only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - run: javac -d build Java/astar.java
