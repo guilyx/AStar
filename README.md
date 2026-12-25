@@ -21,7 +21,7 @@ This is an ongoing project, which is quite big for me, myself and I. Feel free t
 - [ ] Matlab
 - [ ] Bash
 - [ ] C#
-- [ ] Ruby
+- [x] Ruby
 - [ ] Objective-C
 - [ ] Assembly
 
