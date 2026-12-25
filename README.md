@@ -24,6 +24,7 @@ This is an ongoing project, which is quite big for me, myself and I. Feel free t
 - [ ] Ruby
 - [ ] Objective-C
 - [ ] Assembly
+- [x] PHP
 
 ## Learn from this project
 
