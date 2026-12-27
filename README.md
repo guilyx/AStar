@@ -22,7 +22,7 @@ This is an ongoing project, which is quite big for me, myself and I. Feel free t
 - [ ] Bash
 - [ ] C#
 - [ ] Ruby
-- [ ] Objective-C
+- [x] Objective-C
 - [ ] Assembly
 
 ## Learn from this project
