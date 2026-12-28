@@ -15,6 +15,7 @@ This is an ongoing project, which is quite big for me, myself and I. Feel free t
 - [x] C
 - [x] Python
 - [x] Go
+- [x] R
 - [ ] Java
 - [x] Julia
 - [ ] JavaScript
