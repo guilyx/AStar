@@ -88,3 +88,13 @@ jobs:
           distribution: temurin
           java-version: "21"
       - run: javac -d build Java/astar.java
+
+  objc:
+    name: Objective-C
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update -q && sudo apt-get install -y -q gobjc libgnustep-base-dev
+      - run: gcc -std=gnu11 $(gnustep-config --objc-flags) Objective-C/astar.m $(gnustep-config --base-libs) -o objc_astar
+      - run: timeout 60 ./objc_astar 1
