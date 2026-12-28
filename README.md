@@ -18,6 +18,7 @@ This is an ongoing project, which is quite big for me, myself and I. Feel free t
 - [ ] Java
 - [x] Julia
 - [ ] JavaScript
+- [x] TypeScript
 - [ ] Matlab
 - [ ] Bash
 - [ ] C#
