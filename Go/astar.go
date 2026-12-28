@@ -147,12 +147,12 @@ func FindAvailablePosition(m *Environment) *Position {
 	h := m.height - 2
 	x := rand.Intn(l) + 1
 	y := rand.Intn(h) + 1
-	val := m.grid[h][l]
+	val := m.grid[y][x]
 
 	for val != 0 {
 		x = rand.Intn(l) + 1
 		y = rand.Intn(h) + 1
-		val = m.grid[h][l]
+		val = m.grid[y][x]
 	}
 
 	pos := createPosition(x, y)

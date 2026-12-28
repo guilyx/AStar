@@ -18,11 +18,12 @@ This is an ongoing project, which is quite big for me, myself and I. Feel free t
 - [x] R
 - [ ] Java
 - [x] Julia
+- [x] Lua
 - [ ] JavaScript
 - [x] TypeScript
 - [ ] Matlab
-- [ ] Bash
-- [ ] C#
+- [x] Bash
+- [x] C#
 - [x] Ruby
 - [x] Objective-C
 - [ ] Assembly
